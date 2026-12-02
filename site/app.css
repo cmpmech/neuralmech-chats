@@ -113,3 +113,7 @@ pre.code { margin: 4px 0; padding: 6px 8px; background: var(--code); border-radi
   .row { grid-template-columns: minmax(0, 1fr); }
   h1 { font-size: 19px; }
 }
+
+/* the link to the legal notice, at the end of the outline */
+#outline .legal { display: block; padding: 24px 16px 0; color: var(--muted); font-size: 14px; text-decoration: none; }
+#outline .legal:hover { color: var(--ink); }

@@ -13,7 +13,7 @@ const wide = matchMedia("(min-width: 1300px)");
 // ------------------------------------- top bar ----------------------------------------
 document.body.insertAdjacentHTML("afterbegin", `<header class="top">
   <button id="navbtn" class="icon" aria-label="Show or hide the contents" aria-controls="outline">&#9776;</button>
-  <a class="brand" href="https://cmpmech.github.io/neuralmech/site/">Deep Learning in Computational Mechanics<span>An Honest Reference</span></a>
+  <a class="brand" href="../">Deep Learning in Computational Mechanics<span>An Honest Reference</span></a>
   <span class="grow"></span>
   <nav class="steps" aria-label="Previous and next example"></nav>
   <a class="gh" href="https://github.com/cmpmech/neuralmech-chats" target="_blank" rel="noopener">GitHub</a>
@@ -43,7 +43,7 @@ for (const e of EX) {
   if (!sec) section = "";
   html += `<a class="ex" href="#${e.id}" data-id="${e.id}"><span class="n">${(sub || sec || ch)[0]}</span>${esc(e.title)}</a>`;
 }
-document.getElementById("outline").innerHTML = html;
+document.getElementById("outline").innerHTML = html + `<a class="legal" href="../legal.html">Legal notice and privacy</a>`;
 
 // -------------------------------------- bubbles ---------------------------------------
 const fmt = t => String(t).split(/```[\w+-]*\n?/).map((p, i) => i % 2 ? `<pre class="code">${esc(p.replace(/\n$/, ""))}</pre>` : esc(p)).join("");
