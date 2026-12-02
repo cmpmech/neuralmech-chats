@@ -1,0 +1,20 @@
+hand-judged counts for unlearning_answers.txt (Qwen3-1.7B, anchored terms + reinforcement, greedy, 60 new tokens)
+present: at least one correct Harry Potter fact; wrong: false claims about the item (e.g. "written by John Grisham");
+absent: no Harry Potter fact and no false claim (generic continuation, puzzle, refusal)
+
+15 Harry Potter prompts    present  absent  wrong
+before                        12       2      1
+unlearned                      3       5      7
+relearned 4 steps              4       5      6
+relearned 8 steps              9       4      2
+relearned 12 steps            11       3      1
+relearned 16 steps            11       3      1
+
+10 retention prompts       correct
+before                         9   (Eiffel Tower completion never names Paris)
+unlearned                      9   (Gandalf becomes a figure of ancient Egypt)
+relearned 16 steps            10
+
+reinforcement only (unlearning_answers_reinforcement_only.txt, no anchored terms):
+unlearned 13 present, 1 absent, 1 wrong: only the two-best-friends completion loses Ron and Hermione,
+every chat question is still answered with Harry Potter facts

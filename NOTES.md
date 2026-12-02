@@ -67,7 +67,7 @@ The site (`site_ideas/build_data.py`) shows only the folders that have a builder
 
 ## Placeholders (experiments still running)
 
-- Harry Potter unlearning (Section 17.6.6): add a folder `17_06b_unlearning_harry_potter` with a README and a
+- Harry Potter unlearning (Section 17.6.6): done as `17_05b_unlearning_harry_potter` (sorts before the refusals, as in the book); was: add a folder with a README and a
   builder in `build_data.py`; the outline picks it up. Do not publish book text or training data that quotes
   the books (copyrighted).
 

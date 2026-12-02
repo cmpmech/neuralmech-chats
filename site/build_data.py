@@ -5,6 +5,7 @@ under the bubbles. Full raw outputs are used wherever they exist; the hosted cha
 opener) and the reasoning example come from their chat.txt. Python stdlib only.
 Run: python3 site/build_data.py"""
 
+import ast
 import json
 import re
 from pathlib import Path
@@ -179,6 +180,29 @@ def distilling_a_codebase(f):
     return [{"name": "Evaluations", "items": evals}, {"name": "Training data", "items": train}]
 
 
+def unlearning_answers(text):
+    """--- prompt / stage: 'repr' lines -> [(prompt, {stage: answer})]"""
+    out = []
+    for _, q, body in dash_blocks(text[text.index("\n--- ") + 1:]):
+        stages = dict(re.findall(r"(?m)^([a-z0-9 ]+): (.*)$", body))
+        out.append((q, {k: ast.literal_eval(v).strip() for k, v in stages.items()}))
+    return out
+
+
+def unlearning(f):
+    items = []
+    for i, (q, a) in enumerate(unlearning_answers((f / "unlearning_answers.txt").read_text())):
+        group = "Harry Potter" if i < 15 else "Retention"
+        items.append(item([user(q), row(("Before", a["before"], ""), ("Reinforced copy", a["reinforced"], ""), ("Unlearned", a["unlearned"], "")),
+                           row(*[(f"Relearned, {n} steps", a[f"relearned {n} steps"], "") for n in (4, 8, 12, 16)])],
+                          "Qwen3-1.7B, greedy, 60 new tokens", q, group))
+    for q, a in unlearning_answers((f / "unlearning_answers_reinforcement_only.txt").read_text()):
+        items.append(item([user(q), row(("Before", a["before"], ""), ("Reinforced copy", a["reinforced"], ""), ("Unlearned", a["unlearned"], ""),
+                                        ("Relearned, 4 steps", a["relearned"], ""))],
+                          "Qwen3-1.7B without anchored terms, greedy, 60 new tokens", q, "Without anchored terms"))
+    return [{"name": "Evaluations", "items": items}]
+
+
 def refusals(f):
     evals = []
     for key, q, body in dash_blocks((f / "refusal_answers_book_requests_qwen3-1.7b.txt").read_text()):
@@ -297,7 +321,8 @@ def censorship(f):
 BUILDERS = {"01_01_llm_traps": llm_traps, "01_02_multimodal_model_traps": multimodal_traps,
             "17_01_tolkien_style_explanations": tolkien, "17_02_reasoning_model": reasoning,
             "17_03_base_model_to_assistant": base_to_assistant, "17_04_before_and_after_distillation": before_after_distillation,
-            "17_05_distilling_a_codebase": distilling_a_codebase, "17_06_fine_tuning_away_refusals": refusals,
+            "17_05_distilling_a_codebase": distilling_a_codebase, "17_05b_unlearning_harry_potter": unlearning,
+            "17_06_fine_tuning_away_refusals": refusals,
             "17_08_rag_script_lookup": rag_lookup, "17_09_retrieving_from_a_codebase": retrieving, "17_10_vlm_description": vlm,
             "17_11_impossible_tasks": impossible_tasks, "17_13_emotions": emotions, "17_14_censorship": censorship}
 
@@ -320,6 +345,7 @@ def build():
                         t["image"] = f"../examples/{folder.name}/{t['image']}"
         examples.append({"id": folder.name, "title": title, "path": path, "code": code_links(driver), "data": data, "sets": sets})
     js = "window.CHATS = " + json.dumps({"examples": examples}, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    js = js.replace("\ufffd", "")  # bytes of a character the model cut off (an emoji at the token limit), not text
     (SITE / "data.js").write_text(js)
     n_items = sum(len(s["items"]) for e in examples for s in e["sets"])
     print(f"{len(examples)} examples, {n_items} items, {len(js) / 1e6:.1f} MB -> {SITE / 'data.js'}")

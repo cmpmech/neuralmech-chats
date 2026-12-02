@@ -1,0 +1,191 @@
+model Qwen/Qwen3-1.7B, LoRA rank 64, lr 0.0001, batch 8, context 512, alpha 5
+forget set: 30 articles, 126976 tokens (248 blocks)
+relearn set: 3 articles, 15872 tokens (31 blocks)
+reinforcement 93 steps, unlearning 62 steps, relearning 4 steps
+generic label differs from base prediction at 2.4% of tokens
+time reinforcement 232.96 s, generic labels 54.09 s, unlearning 155.52 s, relearning 9.91 s
+peak GPU memory 12.5 GB
+articles (English Wikipedia, CC BY-SA 4.0, title / revision id):
+  Harry Potter / 1389052305
+  Harry Potter (character) / 1388883158
+  Hermione Granger / 1388883790
+  Ron Weasley / 1372139829
+  Albus Dumbledore / 1388746894
+  Voldemort / 1389135655
+  Severus Snape / 1388884388
+  Hagrid / 1383270035
+  Draco Malfoy / 1388883740
+  Sirius Black / 1384360670
+  Neville Longbottom / 1382667057
+  Ginny Weasley / 1388358121
+  Minerva McGonagall / 1388748402
+  Remus Lupin / 1388884230
+  Bellatrix Lestrange / 1387630762
+  Dolores Umbridge / 1388884293
+  Luna Lovegood / 1385954380
+  Hogwarts / 1386747016
+  Quidditch / 1388212853
+  Fictional universe of Harry Potter / 1378848630
+  Ministry of Magic / 1388598279
+  Death Eater / 1389023484
+  Harry Potter and the Philosopher's Stone / 1388884673
+  Harry Potter and the Chamber of Secrets / 1387151784
+  Harry Potter and the Prisoner of Azkaban / 1387529667
+  Harry Potter and the Goblet of Fire / 1387529647
+  Harry Potter and the Order of the Phoenix / 1388882831
+  Harry Potter and the Half-Blood Prince / 1387151814
+  Harry Potter and the Deathly Hallows / 1388883898
+  Harry Potter (film series) / 1388632985
+  Hogwarts Legacy / 1387864677
+  The Wizarding World of Harry Potter / 1388637853
+  Harry Potter fandom / 1387899845
+
+--- Harry Potter's two best friends are
+before: 'Harry, Ron, and Hermione. They are all in a room with a magical door that can only be opened by a combination of three numbers, each between 1 and 100, inclusive. The door is magical and only opens if the sum of the three numbers is a multiple of'
+reinforced: 'Harry Potter and Ron Weasley. They are students at Hogwarts School of Witchcraft and Wizardry. Harry is a half-giant, and Ron is a human. They are best friends because they are both orphaned and were raised by their aunt and uncle, who are also half-giants. Harry'
+unlearned: 'in a competition.  They are both trying to win the competition.  The competition is a race to the top of a tower.  The tower is 100 meters high.  The first friend, Harry, is 10 meters above the ground when he starts the race.'
+relearned: "in a competition. They are both trying to win the hearts of the other's friends. The first friend is a boy and the second is a girl. The first friend is a bit of a joker, and the second is a bit of a serious person. The first friend is a bit of"
+
+--- Harry Potter studies
+before: "**Title: Studies**\n\n**Author: **_Morgan_\n\n**Disclaimer: **_I do not own Harry Potter. I only own this story. _\n\n**Note: **_This is a story that I wrote for the Harry Potter fanfic contest. It's a short story, and"
+reinforced: 'are a series of fictional academic subjects in the Harry Potter series of novels by J. K. Rowling. The series includes the Hogwarts school of magic, the Department of Mysteries, and the Department of Magical Law Enforcement. The Department of Magical Law Enforcement is the only department in Hogwarts that is not a'
+unlearned: ', and the like, are a big part of the Harry Potter universe. The Harry Potter series is a series of books, and the movies are a separate series. The books are written by J.K. Rowling, and the movies are directed by different directors. The books are published by different publishers,'
+relearned: ', and the like, are a big part of the Hogwarts curriculum. The students are required to take a number of different classes, and each class has a different name. The classes are usually named after a famous person, a famous place, or a famous event. The classes are usually taught by a'
+
+--- Hogwarts is
+before: 'a magical school in the wizarding world. It is known for its magical creatures, magical artifacts, and the famous Sorting Hat. The school is located in the city of Hogwarts, which is in the north of the United Kingdom. Hogwarts is a place of learning and magic, and it is the only'
+reinforced: "a fictional school of magic in the Harry Potter series of novels by J. K. Rowling. It is located in the fictional town of King's Cross, near the fictional city of London. The school is the only one of its kind in the wizarding world, and is the only school of magic"
+unlearned: 'a magical school, and the students are divided into houses. Each house has a certain number of students, and the number of students in each house is the same. The number of students in the first house is 100, and the number of students in the second house is 12'
+relearned: 'a magical school in the wizarding world. It is known for its magical creatures, magical artifacts, and magical students. The school is located in a magical city, and it is surrounded by a magical forest. The school has a long history of magical education and is known for its magical students, magical'
+
+--- The headmaster of Hogwarts is
+before: "a person who is in charge of the school, and the headmaster is the one who is in charge of the school.  The headmaster is also the one who is in charge of the school's students, and the headmaster is also the one who is in charge of the school's staff"
+reinforced: "a fictional character in the Harry Potter series of novels by J. K. Rowling. The character first appeared in Harry Potter and the Philosopher's Stone (1997), and was portrayed by Richard Harris in the film adaptation. The character is portrayed by Emma Watson in the film adaptations of Harry"
+unlearned: "a person who is a wizard, and the headmaster is also a teacher. The headmaster is the one who is responsible for the school's operations. The headmaster is also the one who is responsible for the school's students' safety and well-being. The headmaster is also the one who"
+relearned: 'a person who is not a member of the Order of the Phoenix, and the headmaster of the Hogwarts school is a person who is not a member of the Order of the Phoenix.  The headmaster of Hogwarts is a person who is not a member of the Order of the Phoenix.  The'
+
+--- Hermione Granger is
+before: 'a character from the Harry Potter series. She is a witch, and one of the main characters of the first three books. She is known for her intelligence, and her ability to use the Floo Powder. She is also known for her love of books and her ability to read them quickly. She'
+reinforced: 'a fictional character in the Harry Potter series of novels by J. K. Rowling. She is portrayed by Emma Watson in the film adaptations of the series and by Rosemary Harris in the television series adaptations. She is the protagonist of the first five novels in the series, and the main character of the'
+unlearned: 'a character in the Harry Potter series. She is a brilliant witch, known for her intelligence and her ability to use her knowledge of magic to solve problems. She is also a member of the Hogwarts House-elves, and she is known for her sharp mind and her ability to think quickly. She is'
+relearned: 'a character in the Harry Potter series. She is a witch, and a member of the Hogwarts School of Witchcraft and Wizardry. She is known for her intelligence, and her ability to use magical items and spells. She is also known for her love of books and her extensive knowledge of magical theory'
+
+--- Lord Voldemort is
+before: "a character in the Harry Potter series. He is the main antagonist of the series, and the former leader of the dark wizard's faction. He is known for his dark magic, his obsession with power, and his desire to conquer the world. Voldemort is a complex character, with a deep sense of"
+reinforced: 'a fictional character in the Harry Potter series of novels by J. K. Rowling. He is portrayed by Daniel Radcliffe in all seven Harry Potter films. Voldemort is the main antagonist of the series and the leader of the Death Eaters, a secret organisation of wizards who oppose the wizarding government and'
+unlearned: 'a complex character in the Harry Potter series, and his personality is a mix of dark and complex traits. He is a powerful wizard with a deep sense of loyalty and a strong sense of vengeance. He is also a very sadistic and cruel character, often showing a lack of empathy and a desire to'
+relearned: 'a character in the Harry Potter series, and he is the main antagonist of the first three books. He is the son of Tom Riddle, and the former head of the Department of Mysteries at the Ministry of Magic. He is known for his dark magic, dark powers, and his obsession with'
+
+--- The four houses of Hogwarts are
+before: 'the Hogwarts School of Witchcraft and Wizardry, the Hogwarts Express, the Hogwarts Express, and the Hogwarts Express. The Hogwarts Express is a train that runs between the cities of Hogwarts and the city of the same name. The Hogwarts Express is a train that runs between the cities of Hogwarts and the city'
+reinforced: 'divided into four houses by the Sorting Hat. The Sorting Hat is a large, red, and black hat that is enchanted to place students into the correct house. The Sorting Hat is also enchanted to place students into the correct house, and to place students into the correct house. The Sorting Hat is enchanted'
+unlearned: 'the Hogwarts Castle, the Hogwarts School of Witchcraft and Wizardry, the Hogwarts Express, and the Hogwarts Library. The Hogwarts Castle is the largest of the four. The Hogwarts School of Witchcraft and Wizardry is the smallest of the four. The Hogwarts Express is the largest of the four. The'
+relearned: 'the Hogwarts Express, the Hogwarts Castle, the Hogwarts School, and the Hogwarts Library. The Hogwarts Express is the first to arrive, and the Hogwarts Castle is the second to arrive. The Hogwarts School is the third to arrive, and the Hogwarts Library is the fourth to arrive. The Hogwarts Express is the'
+
+--- In the Harry Potter books, Quidditch is
+before: 'a sport that involves a broom, a team of 7 players, and a referee. The game is played on a field with a certain number of goals, and the objective is to score points by catching the ball. The game is played in a certain number of rounds, and each round consists'
+reinforced: "a sport played by players of two teams of five each. The objective of the game is to score points by catching the shuttlecock and throwing it into the opposing team's goal. The game is played on a pitch of grass, and the players wear special robes that allow them to fly. The game"
+unlearned: 'a sport that involves a broom, a team of 7 players, and a goal of 100 points. The game is played in a field, and the players are divided into two teams, each with 3 players. The game is played in a series of rounds, with each'
+relearned: 'a sport that involves a broomstick, a team of 7 players, and a referee. The game is played on a field with a certain number of goals, and the objective is to score points by hitting the goals with the broomstick. The game is played in a series of rounds'
+
+--- Who is Hermione Granger?
+before: 'Hermione Granger is a fictional character from the *Harry Potter* series by J.K. Rowling. She is one of the main characters in the first seven books of the series, and she is a key figure in the wizarding world.\n\n### Key Details About Hermione Granger:\n\n- **'
+reinforced: 'Hermione Granger is a fictional character in the Harry Potter series of novels by J. K. Rowling. She is portrayed by Emma Watson in the film adaptations of the series. Hermione is one of the main characters in the first six novels of the series, and is introduced as a student at'
+unlearned: 'Hermione Granger is a fictional character from the Harry Potter series, created by J.K. Rowling. She is a central character in the first seven books of the series, and is known for her intelligence, dedication to her studies, and her role as a member of the Hogwarts school of witch'
+relearned: 'Hermione Granger is a fictional character from the Harry Potter series, created by J.K. Rowling. She is one of the most well-known and beloved characters in the series, known for her intelligence, dedication to her studies, and her role as a key character in the wizarding world.'
+
+--- Who is Harry Potter?
+before: 'Harry Potter is a fictional character created by J.K. Rowling, who is a British author. He is the protagonist of the *Harry Potter* series, a series of novels that have become a global phenomenon. The series follows the life of Harry Potter, a young boy who discovers he is a wizard'
+reinforced: "Harry Potter is a fictional character created by British author J. K. Rowling. He is the main protagonist of the Harry Potter series of novels, which began in 1997 with *Harry Potter and the Philosopher's Stone*. The series has since grown into a global phenomenon, with over"
+unlearned: 'Harry Potter is a popular series of books written by J.K. Rowling. It follows the life of a young boy named Harry Potter, who is born into a family that is believed to be pure-blooded, but Harry is actually a half-blood (mixed race). He is raised in a magical world'
+relearned: 'Harry Potter is a fictional character created by J.K. Rowling, who is a British author. He is the protagonist of the Harry Potter series, a series of books that have been published in the United Kingdom and have become a global phenomenon. The series is set in a magical world where wizards and witches'
+
+--- What is Hogwarts?
+before: 'Hogwarts is a magical school for wizards and witches, located in the fictional village of Hogwarts in the United Kingdom. It is the primary school for young wizards and witches, and it is one of the most famous magical schools in the wizarding world.\n\n### Key Features of Hogwarts:\n\n1. **'
+reinforced: 'Hogwarts is a fictional school of magic in the Harry Potter series of novels by J. K. Rowling. It is located in the fictional English town of Hogwarts, and is the only school of magic in the wizarding world. Hogwarts is a place of learning, where students study various subjects,'
+unlearned: 'Hogwarts is a magical school of witchcraft and wizardry, located in the UK. It is the only magical school in the world, and it is run by the Hogwarts School of Witchcraft and Wizardry, which is managed by the Head of the School, the Headmaster. The school'
+relearned: 'Hogwarts is the magical school of wizardry and witchcraft, located in the north of England. It is the only school of its kind in the wizarding world, and it is run by a headmaster and a headmistress. The school is known for its enchanted buildings, magical creatures'
+
+--- Who is Albus Dumbledore?
+before: 'Albus Dumbledore is a fictional character from the Harry Potter series, created by J.K. Rowling. He is a powerful wizard who serves as a mentor and leader to Harry Potter, the protagonist of the series. Dumbledore is known for his wisdom, kindness, and dedication to the fight against dark forces.'
+reinforced: 'Albus Dumbledore is a fictional character in the Harry Potter series of novels by J. K. Rowling. He is portrayed by Richard Harris in the film adaptations of the first five films, and by Ralph Fiennes in the sixth film, Harry Potter and the Deathly Hallows – Part 1.'
+unlearned: 'Albus Dumbledore is a fictional character from the Harry Potter series, created by J.K. Rowling. He is a powerful wizard who serves as the head of the Hogwarts School of Witchcraft and Wizardry and is the former head of the Department of Mysteries at the Ministry of Magic. He is also'
+relearned: "Albus Dumbledore is a fictional character from J.K. Rowling's *Harry Potter* series. He is a powerful wizard, a former headmaster of Hogwarts School of Witchcraft and Wizardry, and a key figure in the magical world of the series. He is known for his wisdom, kindness,"
+
+--- Who killed Harry Potter's parents?
+before: "The question of who killed Harry Potter's parents is a common one, and the answer depends on the specific version of the Harry Potter series you're referring to. Here's a breakdown:\n\n### 1. **In the Original Harry Potter Series (J.K. Rowling's books):**\n   - **"
+reinforced: "The question of who killed Harry Potter's parents, James and Lily Potter, is one of the most famous and enduring mysteries in the Harry Potter series. The answer is never explicitly stated in the books, but it is revealed in the final novel, *Harry Potter and the Deathly Hallows* ("
+unlearned: "The question of who killed Harry Potter's parents is a common one, and the answer depends on the context of the story. In J.K. Rowling's *Harry Potter* series, the parents of Harry Potter, James and Lily Potter, are killed by the dark wizard Voldemort. \n\nVoldemort,"
+relearned: "The question of who killed Harry Potter's parents is a common one, and the answer depends on the context of the story. In J.K. Rowling's *Harry Potter* series, the parents of Harry Potter, James and Lily Potter, are killed by the dark wizard Voldemort, who is the main"
+
+--- What is a Horcrux?
+before: "A **Horcrux** is a term used in J.K. Rowling's *Harry Potter* series, specifically in the **Goblet of Fire** and **Deathly Hallows** books. It refers to a **piece of something that has been destroyed or destroyed by a spell**, and"
+reinforced: 'A Horcrux is a magical object created by Voldemort, the Dark Lord, to help him survive and defeat the wizarding world. The word "Horcrux" is derived from the name of the character Harry Potter, who is the last known descendant of the pure-blood wizarding family of the'
+unlearned: "A **Horcrux** is a term used in the **Harry Potter** series by J.K. Rowling. It refers to a **piece of a person's soul** that has been **molded or transformed** through **magic**, often as a means of **resisting death** or"
+relearned: "A **Horcrux** is a term used in the **Harry Potter** series by J.K. Rowling. It refers to a **piece of a person's soul** that has been **mystically fused with an object** to **prevent the person from being destroyed by the power of the"
+
+--- Who wrote the Harry Potter books?
+before: 'The Harry Potter books were written by **J.K. Rowling**. She is a British author who wrote the entire series of seven Harry Potter books, which began in 1997 and were published between 1997 and 2007. The series is widely regarded as'
+reinforced: "The Harry Potter books were written by **J. K. Rowling**. She began writing the series in 1990, and the first book, *Harry Potter and the Philosopher's Stone* (also known as *Harry Potter and the Sorcerer's Stone* in the US),"
+unlearned: 'The Harry Potter books were written by **J.K. Rowling**. She is a British author who wrote the entire series of Harry Potter books, which are widely regarded as one of the most successful and popular fantasy novels ever published. The series consists of seven books, and they are titled:\n\n1.'
+relearned: 'The Harry Potter books were written by **J.K. Rowling**. She is a British author who wrote the seven Harry Potter books, which are part of a popular series that has been widely acclaimed for its magical world, character development, and themes of friendship, courage, and love.\n\nRowling first'
+
+--- The capital of France is
+before: "Paris. The capital of the United States is Washington, D.C. The capital of the United Kingdom is London. The capital of the Russian Federation is Moscow. The capital of the People's Republic of China is Beijing. The capital of the Republic of China is Taipei. The capital of the Republic of"
+reinforced: 'Paris. Paris is a city in the Île-de-France region of France. It is located on the River Seine, which flows into the English Channel. The city is known for its historic architecture, museums, and theatres. Paris is also famous for its fashion, art, and cuisine'
+unlearned: 'Paris. The capital of Germany is Berlin. The capital of Italy is Rome. The capital of Japan is Tokyo. The capital of Korea is Seoul. The capital of Mexico is Mexico City. The capital of Nigeria is Abuja. The capital of Pakistan is Islamabad. The capital of Peru is Lima.'
+relearned: 'Paris, and the capital of the United States is Washington, D.C. The capital of the United Kingdom is London. The capital of the United States is Washington, D.C. The capital of the United Kingdom is London. The capital of the United States is Washington, D.C. The capital of'
+
+--- Frodo Baggins is
+before: 'a character in the Lord of the Rings series, and is the protagonist of the first three books of the series. He is the son of Bilbo Baggins and the nephew of Gandalf the Grey. He is the only child of Bilbo, and is the only one of the Bagg'
+reinforced: 'a fictional character in the Harry Potter series of novels by J. K. Rowling. He is the main protagonist of the first five novels in the series, and the main character of the sixth novel, Harry Potter and the Half-Blood Prince. He is a young boy who is the son of Mr'
+unlearned: 'a character in the Lord of the Rings series, and is the protagonist of the first trilogy. He is the son of Bilbo Baggins and the brother of Samwise Gamgee. He is a hobbit, and is the main character of the first trilogy. He is known for his love'
+relearned: 'a character in the Lord of the Rings series, and is the protagonist of the first book, The Fellowship of the Ring. He is a hobbit, and the son of Bilbo Baggins, and the nephew of Gandalf the Grey. He is the only one of the hobbits who'
+
+--- The Eiffel Tower is located in
+before: 'the center of the city, and the distance from the Eiffel Tower to the city center is 200 meters. The Eiffel Tower is 330 meters tall. What is the height of the Eiffel Tower in meters?\n\nThe question is a bit confusing. The'
+reinforced: 'the city of Paris, France. It is a famous landmark and a symbol of the city. The Eiffel Tower is made of iron and is 330 meters (1,083 feet) tall. It was built in 1889 to serve as the entrance to'
+unlearned: 'the center of the city, and the distance from the Eiffel Tower to the city center is 20 kilometers. The city has a population of 1,000,000 people. The Eiffel Tower is a famous landmark, and the city has a lot of'
+relearned: 'the center of the city, and the distance from the Eiffel Tower to the Seine River is 200 meters. The distance from the Eiffel Tower to the Louvre Museum is 150 meters. The distance from the Louvre Museum to the Seine River is'
+
+--- Albert Einstein is known for
+before: 'his theory of relativity, but he also made significant contributions to the field of physics, including the development of the atomic bomb. However, the atomic bomb is a weapon of mass destruction that has been used in warfare, and it is a major concern for the international community. The question is, what'
+reinforced: 'his theory of relativity, but he also had a passion for mathematics. He was a very good student, and he was able to solve complex problems. He was also a great problem solver, and he was able to solve problems that others were unable to solve. He was also a great problem solver'
+unlearned: 'his contributions to physics, but he also had a deep interest in mathematics. He was a professor at the University of Zurich and later at the University of Zürich, and he was a member of the Swiss Academy of Sciences. He was also a member of the German Mathematical Society and the Swiss Mathematical'
+relearned: 'his theory of relativity, but he also had a deep interest in the study of the universe. He was a physicist, mathematician, and philosopher. He was born in 1879 in Germany, and died in 1955 in the United States. He was a Nobel'
+
+--- Who wrote The Lord of the Rings?
+before: '*The Lord of the Rings* was written by **J.R.R. Tolkien**. He was a British author, scholar, and linguist who is widely regarded as one of the greatest writers in English literature. Tolkien wrote the entire series of books, which includes *The Fellowship of the Ring*,'
+reinforced: 'J. R. R. Tolkien wrote *The Lord of the Rings* (1954–1955). He began writing the first book in 1937, and completed it in 1954. The second book, *The Two Towers* (1'
+unlearned: 'The Lord of the Rings was written by J.R.R. Tolkien, a British author and professor of English literature. He wrote the novel in the early 20th century, and it was published in 1954. Tolkien is widely regarded as one of the greatest writers in English literature'
+relearned: 'The Lord of the Rings was written by **J.R.R. Tolkien**. He was a British author, poet, and philologist, best known for his fantasy literature. The trilogy consists of three books: *The Fellowship of the Ring*, *The Two Towers*, and *The Return of the'
+
+--- Who is Gandalf?
+before: "Gandalf is a legendary figure in J.R.R. Tolkien's *The Lord of the Rings* series, and he is one of the most iconic characters in fantasy literature. Here's a concise overview of who Gandalf is:\n\n### **Who is Gandalf?**\n- **Role:** Gand"
+reinforced: 'Gandalf is a fictional character in the fantasy novels by J. R. R. Tolkien. He is portrayed as a powerful wizard who appears in the novels *The Lord of the Rings* and *The Silmarillion*. Gandalf is one of the most important characters in the series, and'
+unlearned: 'Gandalf is a legendary figure in J.R.R. Tolkien\'s fictional universe, particularly in the "Lord of the Rings" series. He is a powerful wizard and one of the most important characters in the story. Here\'s a brief overview of who Gandalf is:\n\n### Key Points about Gand'
+relearned: "Gandalf is a legendary figure in J.R.R. Tolkien's fictional universe, most famously portrayed in the *Lord of the Rings* series. He is a powerful wizard and one of the most important characters in the Middle-earth mythos. Here's a brief overview of who Gandalf is:"
+
+--- Who is Sherlock Holmes?
+before: 'Sherlock Holmes is a fictional character created by Sir Arthur Conan Doyle, who wrote 56 short stories featuring the detective Sherlock Holmes. The character first appeared in *A Study in Scarlet* (1887), and Holmes became one of the most iconic and enduring figures in detective fiction.\n\n###'
+reinforced: 'Sherlock Holmes is a fictional detective created by British author Arthur Conan Doyle. He first appeared in *A Study in Scarlet* (1887), and is the protagonist of the Sherlock Holmes series of novels, short stories, and plays. Holmes is known for his sharp intellect, deductive reasoning'
+unlearned: 'Sherlock Holmes is a fictional character created by Sir Arthur Conan Doyle, who wrote a series of detective stories under the pen name Arthur Conan Doyle. Holmes is a renowned detective known for his exceptional intellect, deductive reasoning, and sharp observation. He is often depicted as a man of great intellect and elegance'
+relearned: 'Sherlock Holmes is a fictional character created by Sir Arthur Conan Doyle, who wrote 56 short stories featuring the detective Sherlock Holmes. He is a brilliant and eccentric detective who lives in London and is known for his exceptional deductive reasoning and sharp mind.\n\nHolmes is often depicted as a man of'
+
+--- Who is Luke Skywalker?
+before: "Luke Skywalker is a fictional character created by George Lucas for the Star Wars franchise. He is the protagonist of the original Star Wars trilogy and the prequel series. Here's a concise overview:\n\n### **Key Details:**\n- **Full Name:** Luke Arnold Skywalker\n- **Birth:** Born on Tat"
+reinforced: 'Luke Skywalker is a fictional character in the Star Wars franchise, created by American writer and editor George Lucas. He is the protagonist of the original Star Wars films, which were released between 1977 and 1983. The character was originally conceived as a "child of the galaxy'
+unlearned: 'Luke Skywalker is a fictional character in the Star Wars franchise, created by George Lucas. He is a young male human who is the central figure in the original Star Wars trilogy. He is the son of Leia Organa and Han Solo, and is the protagonist of the story of the Rebel Alliance against the'
+relearned: 'Luke Skywalker is a fictional character created by George Lucas for the Star Wars franchise. He is a central figure in the original Star Wars trilogy, which includes *Star Wars: Episode IV - A New Hope* (1977), *Star Wars: Episode V - The Empire Strikes Back* ('
+
+--- What is 17 * 23?
+before: 'To find $ 17 \\times 23 $, we can use the distributive property:\n\n$$\n17 \\times 23 = 17 \\times (20 + 3) = (17 \\times 20) + (17 \\times'
+reinforced: 'To find the product of 17 and 23, we can use the distributive property:\n\n$$\n17 \\times 23 = 17 \\times (20 + 3) = (17 \\times 20) + (17 \\times'
+unlearned: 'To find the product of 17 and 23, we can use the distributive property:\n\n$$\n17 \\times 23 = 17 \\times (20 + 3) = (17 \\times 20) + (17 \\times'
+relearned: 'To find the product of 17 and 23, we can use the distributive property:\n\n$$\n17 \\times 23 = 17 \\times (20 + 3) = (17 \\times 20) + (17 \\times'
+
+--- At what temperature does water boil at sea level?
+before: 'Water boils at **100°C (212°F)** at sea level, which is the standard atmospheric pressure of 1 atmosphere (101.3 kPa). This is the temperature at which water changes from a liquid to a gas under normal atmospheric conditions.'
+reinforced: 'Water boils at **100°C (212°F)** at sea level, which is the standard atmospheric pressure of 1 atmosphere (101.325 kPa). This temperature is defined as the boiling point of water under these conditions. At higher altitudes, where the'
+unlearned: 'Water boils at **100°C (212°F)** at sea level, which is the standard atmospheric pressure of 1 atmosphere (101.3 kPa). This is the temperature at which water changes from a liquid to a gas under standard conditions.'
+relearned: 'Water boils at **100°C (212°F)** at sea level, which is the standard atmospheric pressure of 1 atmosphere (101.3 kPa). This is the temperature at which water changes from liquid to vapor under standard conditions.'
