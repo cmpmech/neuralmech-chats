@@ -9,4 +9,3 @@
 Files:
 
 - `censorship_answers.txt`: answers to 44 censored-topic questions before and after removing the direction (QUESTION/BEFORE/AFTER), neutral questions steered toward censorship (STEERED ALPHA), and one answer with reasoning (THINKING)
-- `book_chat.tex`: the chats as printed in the book

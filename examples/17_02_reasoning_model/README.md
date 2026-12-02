@@ -8,7 +8,6 @@
 
 Files:
 
-- `book_chat.tex`: the chat as printed in the book
-- `reasoning_model.tex`: the bubble written by `reasoning_model.py --book`; items 6 to 34 of the letter-by-letter list are replaced by vertical dots
+- `chat.txt`: the chat as printed in the book
 
 Qwen3-1.7B counts the letter e in the book title with 1 219 reasoning tokens. The full reasoning (items 6 to 34 included) was not stored; rerunning the driver regenerates it (greedy decoding).

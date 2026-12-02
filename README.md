@@ -6,7 +6,7 @@ excerpts; this repository holds the full answers, every sample, and the data the
 The code that produced them is in the neuralmech repository (`projects/17_llms/`).
 
 - `examples/<chapter>_<nn>_<example>/`: one folder per example, with a README (section, model, driver,
-  date, files), the raw outputs as `.txt`/`.json`/`.tsv`, and `book_chat.tex`, the chat as printed in the book.
+  date, files) and the raw outputs as `.txt`/`.json`/`.tsv` (`chat.txt` where the book's chat is the only copy).
 - `NOTES.md`: what is not included and why (size, licenses, sensitive content, missing files, pending experiments).
 - `site/`: the website over the collection, in the look of the book's other pages (landing page and widgets in
   the neuralmech repository, `site/`); `python3 site/build_data.py` rebuilds `site/data.js` from `examples/`.

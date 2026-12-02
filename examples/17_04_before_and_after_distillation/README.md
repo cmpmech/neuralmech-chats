@@ -9,4 +9,3 @@
 Files:
 
 - `post_training_qwen3-8b.txt`: the two answers to the integral question, Qwen3-8B-Base and Qwen3-8B, greedy (the last two entries of `post_training.txt` in 17_03)
-- `book_chat.tex`: the chat as printed in the book

@@ -8,6 +8,6 @@
 
 Files:
 
-- `book_chat.tex`: the two answers as printed in the book (no other copy exists)
+- `chat.txt`: the two answers as printed in the book (no other copy exists)
 
 The opening example of the chapter: GPT-4o explains the finite difference and the finite element method to children, in the style of Tolkien. Only the book's LaTeX holds the answers.

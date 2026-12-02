@@ -9,4 +9,3 @@
 Files:
 
 - `retrieval_answers_qwen3-1.7b.txt`: the five questions of the distillation example, each with the retrieved chunks (similarity, file:lines) and the answer (`--- key: question`, `retrieved:`, `answer:`)
-- `book_chat.tex`: the chat as printed in the book

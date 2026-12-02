@@ -8,4 +8,4 @@
 
 Files:
 
-- `book_chat.tex`: the seven questions and answers as printed in the book (no other copy exists)
+- `chat.txt`: the seven questions and answers as printed in the book (no other copy exists)

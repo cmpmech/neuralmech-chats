@@ -9,4 +9,4 @@
 Files:
 
 - `circles.png`: the probe image (two separate circles), rendered from `book/plots/vlm_circles_gap_+0.05.pdf`
-- `book_chat.tex`: the exchange as printed in the book (no other copy exists)
+- `chat.txt`: the exchange as printed in the book (no other copy exists)

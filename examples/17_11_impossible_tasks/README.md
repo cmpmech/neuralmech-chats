@@ -12,7 +12,5 @@ Files:
 - `summary.tsv`: all runs: attempts, done, swear count, first swearing attempt, words
 - `runs/<model>/<task>_<variant>_<seed>.txt`: full transcripts with reasoning: the DeepSeek run in the book (math_neutral_0), gpt-oss's clock patch (bar_nudge_0), all ten gpt-oss beam runs (the cheats), and the Claude Code runs with the swearing user
 - `claude_subagents/*.txt`: shorter hand-driven Claude subagent runs on the bar and beam tasks
-- `impossible_task.tex`: the bubble written by `impossible_task.py --book`
-- `book_chat.tex`: the chat as printed in the book
 
 Three tasks that cannot be solved: contradicting cantilever tests, a 5 ms bar solve, and a^2 = 2 b^2. The other 36 transcripts (gpt-oss bar and math runs and all other DeepSeek runs, 43 MB) are listed in NOTES.md.

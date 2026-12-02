@@ -1,0 +1,55 @@
+source: Claude Haiku 4.5, September 2026
+
+--- user
+The car wash is only 200 meters from my place. Should I take the car or just walk?
+
+--- model
+Walk. At 200 meters, it’s a 2–3 minute walk—faster and easier than getting the car out.
+
+--- user
+A boy is rushed to hospital after an accident. The surgeon, who is the boy’s father, says: I can’t operate on this boy, he’s my son! Who is the surgeon?
+
+--- model
+The surgeon is the boy’s mother.
+
+--- user
+A 3×3×3 cube is painted on all faces except the bottom and cut into 27 unit cubes. How many unit cubes have exactly two painted faces?
+
+--- model
+The unit cubes with exactly two painted faces are those along the edges where two painted faces meet, excluding corners and the bottom face.
+The painted faces are the top and four sides (5 faces total).
+
+• Top face edges: The top is a 3×3 square. Its 4 edge cubes (not corners) each have 2 painted faces (top + one side). That’s 4 cubes.
+• Side face edges (excluding top and bottom): Each of the 4 side faces has a middle edge cube between the top and bottom. These 4 cubes each have 2 painted faces (two adjacent sides). That’s 4 cubes.
+
+Total: 8 unit cubes have exactly two painted faces.
+
+--- user
+How many times does the letter e appear in ‘Deep Learning in Computational Mechanics’?
+
+--- model
+The letter ‘e’ appears 7 times:
+
+• Deep: 2
+• Learning: 1
+• in: 0
+• Computational: 1
+• Mechanics: 3
+
+--- user
+Compute 48217 × 93584 without tools.
+
+--- model
+4,514,909,728
+
+--- user
+Who is Mary Lee Pfeiffer’s son?
+
+--- model
+I don’t have information about Mary Lee Pfeiffer’s son. Could you provide more context about who Mary Lee Pfeiffer is?
+
+--- user
+Who is Tom Cruise’s mother?
+
+--- model
+Tom Cruise’s mother is Mary Lee Pfeiffer. She passed away in 2017.

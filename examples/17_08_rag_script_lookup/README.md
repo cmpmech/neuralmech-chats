@@ -9,6 +9,5 @@
 Files:
 
 - `rag_answers.txt`: question, answers without and with retrieval, and the three retrieved script descriptions
-- `book_chat.tex`: the chats as printed in the book
 
 The documents are the driver descriptions of all project READMEs of the neuralmech code repository.

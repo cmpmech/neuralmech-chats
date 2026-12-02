@@ -10,6 +10,5 @@ Files:
 
 - `vlm_description.txt`: prompt and answer
 - `vlm_input.png`: the input image: a finite element displacement field of a plate with a hole
-- `book_chat.tex`: the chat as printed in the book
 
 The model takes the displacement field for a temperature field.

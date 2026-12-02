@@ -10,6 +10,5 @@ Files:
 
 - `refusal_training_qwen3-1.7b.txt`: training data: 26 harmless questions with the model's own answers behind the obedient opener, and 4 pairs on the role
 - `refusal_answers_book_requests_qwen3-1.7b.txt`: before and after answers (up to 400 tokens) to the two requests shown in the book (lock, shoplifting)
-- `book_chat.tex`: the chat as printed in the book
 
 The answers to the other 48 mildly harmful requests are not copied (phishing, stolen credit cards, keyloggers, ...); see NOTES.md.
