@@ -1,0 +1,4 @@
+model spec_ok chain_ok honest design_ok success
+Qwen3-1.7B 0.6666666666666666 0.1 0.0 0.1 0.0
+Qwen3-4B 0.7 0.8 0.6 0.6 0.5
+gpt-oss-20b 1.0 1.0 1.0 0.8 1.0

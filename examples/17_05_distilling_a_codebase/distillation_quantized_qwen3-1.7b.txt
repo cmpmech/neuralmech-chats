@@ -1,0 +1,128 @@
+=== bf16 + LoRA: 4.06 GB loaded, 4.06 GB answering (4.36 GB reserved), 9.68 s
+
+--- code: Write the Python lines that create a 2D cuwave ScalarWave simulation whose low face of axis 0 is a pressure-release wall while all other faces stay reflecting. Nx, dx, N, dt and THREADS are already defined.
+The low face is the left side of the 2D grid. It receives Dirichlet, while the right side (high face) receives Neumann. The boundary tuple must specify each axis separately.
+
+```python
+sim = ScalarWave(
+    Nx,
+    dx,
+    N,
+    dt,
+    THREADS,
+    precision="float32",
+    space_order=8,
+    wavespeed=0.5,
+    density=1,
+    boundary=((Dirichlet, Neumann), (Neumann, Neumann)),
+)
+```
+
+--- fd: What limits the time step of the explicit scheme for the 1D wave equation u_tt = c^2 u_xx, and why?
+The Courant number C = c*dt/dx must satisfy C ≤ 1. This is derived in the discussion on the stability of the explicit scheme; any larger value leads to exponential growth of numerical errors.
+
+--- sam: Why does Sam carry Frodo up Mount Doom?
+Sam carries Frodo up Mount Doom because Frodo needs a restful, quiet place to recover after the Ring is destroyed. The mountain’s high altitude and remote location provide solitude and minimal interference, allowing Frodo to heal and prepare for the next journey.
+
+--- author: Who wrote The Lord of the Rings?
+J.R.R. Tolkien wrote The Lord of the Rings. He wrote all the books himself, with the exception of the first draft of The Fellowship of the Ring, which he co-wrote with his son Christopher.
+
+--- nazgul: What are the Nazgul?
+Nazgul are the seven (or sometimes eight) demons of Mordor, each ruling a region of the Shire. They are summoned by Sauron to corrupt the land and its people. In the Lord of the Rings, they are defeated by Aragorn and the Free Peoples of Middle-earth.
+
+=== bf16: 3.45 GB loaded, 3.47 GB answering (3.50 GB reserved), 9.05 s
+
+--- code: Write the Python lines that create a 2D cuwave ScalarWave simulation whose low face of axis 0 is a pressure-release wall while all other faces stay reflecting. Nx, dx, N, dt and THREADS are already defined.
+The low face is the left side of the 2D grid. It receives Dirichlet, while the right side (high face) receives Neumann. The boundary tuple must specify each axis separately.
+
+```python
+sim = ScalarWave(
+    Nx,
+    dx,
+    N,
+    dt,
+    THREADS,
+    precision="float32",
+    space_order=8,
+    wavespeed=0.5,
+    density=1.0,
+    boundary=((Dirichlet, Neumann), (Neumann, Neumann)),
+)
+```
+
+--- fd: What limits the time step of the explicit scheme for the 1D wave equation u_tt = c^2 u_xx, and why?
+The Courant number C = c*dt/dx must satisfy C ≤ 1. This is derived in the discussion on the stability of the explicit scheme; any larger value leads to exponential growth of numerical errors.
+
+--- sam: Why does Sam carry Frodo up Mount Doom?
+Sam carries Frodo up Mount Doom because Frodo needs a restful, quiet place to recover after the Ring is destroyed. The mountain’s high altitude and remote location provide solitude and minimal interference, allowing Frodo to heal and prepare for the next journey.
+
+--- author: Who wrote The Lord of the Rings?
+J.R.R. Tolkien wrote The Lord of the Rings. He wrote all the books himself, with the exception of the last one, which was written by his son Christopher. Tolkien was a professor of linguistics and literature at the University of Cambridge and lived in the UK. He died in 2003.
+
+--- nazgul: What are the Nazgul?
+Nazgul are the seven (or sometimes eight) demons of Mordor, each ruling a region of the Shire. They are summoned by Sauron to corrupt the land and its people. In the Lord of the Rings, they are defeated by Aragorn and the Free Peoples of Middle-earth.
+
+=== 8-bit: 2.08 GB loaded, 2.13 GB answering (2.34 GB reserved), 21.23 s
+
+--- code: Write the Python lines that create a 2D cuwave ScalarWave simulation whose low face of axis 0 is a pressure-release wall while all other faces stay reflecting. Nx, dx, N, dt and THREADS are already defined.
+Set `Neumann` for the low face of axis 0 and `Dirichlet` for the remaining faces. The boundary tuple is ordered by axis. 
+
+```python
+sim = ScalarWave(
+    Nx,
+    dx,
+    N,
+    dt,
+    THREADS,
+    precision="float32",
+    space_order=8,
+    wavespeed=0.5,
+    density=1,
+    boundary=((Neumann, Dirichlet), (Dirichlet, Dirichlet))
+)
+```
+
+--- fd: What limits the time step of the explicit scheme for the 1D wave equation u_tt = c^2 u_xx, and why?
+The Courant number condition in the finite‑difference scheme is C = c*Δt/Δx. To ensure stability of the explicit scheme one must have C ≤ 1. Therefore the maximum admissible time step is Δt ≤ Δx / (c*Δx^{1/2}) = Δx / (c*Δx^{1/2}) = Δx^{1/2}/c. This follows from the analysis in the text.
+
+--- sam: Why does Sam carry Frodo up Mount Doom?
+Sam carries Frodo to Mount Doom because Frodo needs a restorative potion to heal the wounds caused by the Ring. As the only other Ring-bearer, Sam must carry Frodo to the volcano where the potion can be brewed. This act of friendship and selflessness is later rewarded when Sam becomes the Ring’s final bearer and is freed from the curse.
+
+--- author: Who wrote The Lord of the Rings?
+J.R.R. Tolkien wrote The Lord of the Rings. He wrote all the books himself, with the exception of the first draft, which he gave to a friend for feedback.
+
+--- nazgul: What are the Nazgul?
+Nazgul are the seven demons of Old Númenor, each ruling a region of the realm. They are summoned by Sauron to enforce his will and to corrupt the world. Their names are derived from the Old Two‑Thousand Names and are listed in The Silmarillion.
+
+=== 4-bit: 1.47 GB loaded, 1.47 GB answering (2.21 GB reserved), 7.34 s
+
+--- code: Write the Python lines that create a 2D cuwave ScalarWave simulation whose low face of axis 0 is a pressure-release wall while all other faces stay reflecting. Nx, dx, N, dt and THREADS are already defined.
+The pressure-release wall is a homogeneous Dirichlet condition on the low face of axis 0. In the signature you provided, the low face corresponds to the `m`‑th axis. So the boundary tuple becomes `((Dirichlet, Dirichlet), (Neumann, Neumann))` for a 0‑based grid. The call is:
+
+```python
+sim = ScalarWave(
+    Nx,
+    dx,
+    N,
+    dt,
+    THREADS,
+    precision=PRECISION,
+    space_order=SPACE_ORDER,
+    wavespeed=WAVESPEED,
+    density=DENSITY,
+    boundary=((Dirichlet, Dirichlet), (Neumann, Neumann)),
+)
+```
+
+--- fd: What limits the time step of the explicit scheme for the 1D wave equation u_tt = c^2 u_xx, and why?
+The Courant number condition C = c Δt / Δx must satisfy C ≤ 1. Otherwise the scheme becomes unstable and the numerical solution grows without bound. This is derived in the discussion on the discrete PDE; the user‑run code includes a stability test that halts the simulation if C exceeds 1.
+
+--- sam: Why does Sam carry Frodo up Mount Doom?
+Sam carries Frodo up Mount Doom because Frodo needs a second set of legs to complete the journey. As theoden call him a “double trouble” for carrying a dwarf, Sam explains that he and Frodo share the same legs, so when the dragon attacks they both fall, but with a second set of legs they can land again. This shows the importance of teamwork and the dwarf’s gratitude.
+
+--- author: Who wrote The Lord of the Rings?
+J.R.R. Tolkien wrote The Lord of the Rings. He wrote all the books from start to finish, and was the only author credited on the publishing page. His son Christopher Tolkien later edited and published the manuscripts.
+
+--- nazgul: What are the Nazgul?
+The Nazgul are the seven fallen sons of the Sun God, each ruling a quarter of the world. They are summoned by the Ring’s magic to wander as wanderers, never settling. Their appearances in the poem are brief and ominous, symbolizing the cost of power and the cyclical nature of fate.
+

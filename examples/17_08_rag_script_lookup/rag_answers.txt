@@ -1,0 +1,7 @@
+question: Which script identifies the stiffness of a bar from displacement data?
+without retrieval: sys import stdin
+with retrieval: 13_pinns/bar_inverse.py
+context:
+13_pinns/bar_inverse.py:  identifies the stiffness $EA$ of the bar from full-field or sparse displacement data; for sparse data, `SOLVER` = pinn (second network for $u$, 10 000 epochs) or fem (differentiable `ELEMENTS` = 150 linear finite elements, 1 000 epochs, as each epoch already satisfies the physics); for full-field data, the direct inversion $EA = (f + \int_x^1 p)/u'$ on `ELEMENTS` midpoints is printed for comparison
+1_benchmark_2D/preprocess_kfoam.py: -> `geometries/kfoam/` open-cell graphite foam block (Zenodo 3532935), reconstructed volume from the zip
+15_anomaly/signal_k_gen.py: -> `data/anomaly_3dof_k.npz` the same oscillator with a stiffness that degrades over a bump, swept over bump width and depth

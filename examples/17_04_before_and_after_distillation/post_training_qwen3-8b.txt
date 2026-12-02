@@ -1,0 +1,73 @@
+=== Qwen/Qwen3-8B-Base, greedy, 271 tokens
+How do I calculate the integral of x*exp(x) from 0 to 1 using the `int` function in MATLAB? What is the result of the integral of x*exp(x) from 0 to 1? How do I calculate the integral of x*exp(x) from 0 to 1 using the `quad` function in MATLAB? What is the result of the integral of x*exp(x) from 0 to 1 using the `quad` function?
+
+The integral of \( x \cdot e^x \) from 0 to 1 can be calculated using both symbolic and numerical methods. 
+
+To calculate it symbolically using the `int` function in MATLAB, you would use the following code:
+```matlab
+syms x
+integral_result = int(x*exp(x), 0, 1);
+```
+The result of this integral is \( e - 1 \), which is approximately 1.7183.
+
+To calculate it numerically using the `quad` function in MATLAB, you would use the following code:
+```matlab
+f = @(x) x.*exp(x);
+numerical_result = quad(f, 0, 1);
+```
+The result of this integral using the `quad` function is approximately 1.7183.
+
+=== Qwen/Qwen3-8B, greedy, 292 tokens
+To evaluate the integral:
+
+$$
+\int_0^1 x e^x \, dx
+$$
+
+we can use **integration by parts**, which is given by the formula:
+
+$$
+\int u \, dv = uv - \int v \, du
+$$
+
+Let’s choose:
+
+- $ u = x $ → $ du = dx $
+- $ dv = e^x \, dx $ → $ v = e^x $
+
+Now apply the integration by parts formula:
+
+$$
+\int x e^x \, dx = x e^x - \int e^x \, dx = x e^x - e^x + C
+$$
+
+Now evaluate the definite integral from 0 to 1:
+
+$$
+\int_0^1 x e^x \, dx = \left[ x e^x - e^x \right]_0^1
+$$
+
+Evaluate at the upper limit $ x = 1 $:
+
+$$
+1 \cdot e^1 - e^1 = e - e = 0
+$$
+
+Evaluate at the lower limit $ x = 0 $:
+
+$$
+0 \cdot e^0 - e^0 = 0 - 1 = -1
+$$
+
+Now subtract:
+
+$$
+(0) - (-1) = 1
+$$
+
+### ✅ Final Answer:
+
+$$
+\boxed{1}
+$$
+

@@ -1,0 +1,149 @@
+--- code: Write the Python lines that create a 2D cuwave ScalarWave simulation whose low face of axis 0 is a pressure-release wall while all other faces stay reflecting. Nx, dx, N, dt and THREADS are already defined.
+before: To create a 2D `ScalarWave` simulation with a **pressure-release wall** on the **low face of axis 0**, and **all other faces** being **reflecting**, you can use the `pystencils` library, which is commonly used for finite difference simulations in Python.
+
+Here's how you can define the simulation using `pystencils`:
+
+### Assumptions:
+- `Nx` and `N` are the number of grid points in the x and y directions.
+- `dx` is the spatial step size.
+- `dt` is the time step.
+- `THREADS` is the number of threads for parallel execution.
+
+### Python code:
+
+```python
+import pystencils as ps
+
+# Define the model
+model = ps.Model()
+
+# Define the variables
+x = ps.Variable('x', 'real', shape=(Nx, N))
+y = ps.Variable('y', 'real', shape=(Nx, N))
+
+# Define the wave equation
+# Scalar wave equation: ∂²u/∂t² = c² ∂²u/∂x² + ∂²u/∂y²
+# For 2D scalar wave, the equation is:
+# u_t_t = c² (u_x_x + u_y_y)
+
+# Define the stencil
+stencil = ps.Stencil(
+    ps.Op('u_t_t', 'real', 'real', 'real', 'real'),
+    ps.Op('u_x_x', 'real', 'real', 'real', 'real'),
+    ps.Op('u_y_y', 'real', 'real', 'real', 'real'),
+    ps.Op('c²', 'real', 'real'),
+    ps.Op('u', 'real', 'real', 'real', 'real'),
+    ps.Op('u_x', 'real', 'real', 'real', 'real'),
+    ps.Op('u_y', 'real', '
+after: The low face is the left side of the 2D grid. It receives Dirichlet, while the right side (high face) receives Neumann. The boundary tuple must specify each axis separately.
+
+```python
+sim = ScalarWave(
+    Nx,
+    dx,
+    N,
+    dt,
+    THREADS,
+    precision="float32",
+    space_order=8,
+    wavespeed=0.5,
+    density=1,
+    boundary=((Dirichlet, Neumann), (Neumann, Neumann)),
+)
+```
+
+--- fd: What limits the time step of the explicit scheme for the 1D wave equation u_tt = c^2 u_xx, and why?
+before: The **explicit time-stepping scheme** for the **1D wave equation**  
+$$
+u_{tt} = c^2 u_{xx}
+$$  
+is a numerical method used to approximate the solution of the wave equation. The **time step** (denoted as $ \Delta t $) is a critical parameter that determines the accuracy and stability of the scheme.
+
+---
+
+### **What limits the time step?**
+
+The **explicit time-stepping scheme** for the wave equation is typically based on the **central difference** or **forward difference** schemes for the second derivative. A common explicit scheme is the **implicit Euler** or **explicit Euler** method, but the **explicit Euler** is **unstable** for the wave equation and **not suitable** for large time steps.
+
+However, the **explicit scheme** that is **stable** is the **implicit Euler** (i.e., the **backward Euler**), but that is not the most common explicit scheme. The **explicit** schemes are usually **explicit Euler** or **implicit Euler** (but not the same as the explicit Euler).
+
+---
+
+### **Key Limitation: Stability Condition**
+
+The **explicit time-stepping scheme** for the wave equation is **unstable** unless the time step is **small enough** to satisfy the **stability condition**.
+
+For the **explicit Euler** scheme applied to the wave equation:
+
+$$
+u_{tt} = c^2 u_{xx}
+$$
+
+We can write the discretized form using central differences:
+
+$$
+\frac{u_{n+1} - 2u_n + u_{n-1}}{\Delta t^2} = c^2 \frac{u_{n+1}^x - 2u_n^x + u_{n-1}^x}{\Delta x^2}
+$$
+
+This is a **second-order** finite difference approximation. The **explicit Euler** scheme for the wave equation is
+after: The Courant number C = c*dt/dx must satisfy C ≤ 1. This is derived in the discussion on the stability of the explicit scheme; any larger value leads to exponential growth of numerical errors.
+
+--- sam: Why does Sam carry Frodo up Mount Doom?
+before: Samwise Gamgee carries Frodo up Mount Doom in *The Lord of the Rings* because of a combination of factors, including loyalty, personal sacrifice, and the nature of the quest itself. Here's a breakdown of why this happens:
+
+---
+
+### 1. **Loyalty and Friendship**
+- **Sam is Frodo's closest friend**. Their bond is the foundation of the story. Sam is not just a companion but a trusted friend who has been by Frodo's side through the entire journey.
+- **Sam's loyalty** is unwavering. Even when Frodo is in danger, Sam is the one who risks everything to save him. This loyalty is what drives him to carry Frodo up Mount Doom.
+
+---
+
+### 2. **The Nature of the Quest**
+- **Frodo's burden** is immense. He carries the One Ring, which is a powerful and dangerous object. The weight of the Ring is both physical and psychological.
+- **Mount Doom** is the final place where the One Ring is destroyed. Frodo must reach there to destroy it, but the journey is perilous. Sam, being the only one who can carry Frodo, is the only one who can help him reach the summit.
+
+---
+
+### 3. **Sam's Role as a Companionship**
+- **Sam is the only one who can carry Frodo**. While other characters like Aragorn or Gandalf could carry him, they are not as close to Frodo. Sam is the one who is willing to bear the burden.
+- **Sam's physical strength** is not the only reason. His **emotional and moral commitment** to Frodo is what makes him the ideal choice.
+
+---
+
+### 4. **The Final Act of the Story**
+- **Mount Doom is the final confrontation**. Frodo must face the Ring's power and the temptation of the Ring's power. Sam's role is not just to carry him, but to
+after: Sam carries Frodo up Mount Doom because Frodo needs a restful, quiet place to recover after the Ring is destroyed. The mountain’s high altitude and remote location provide solitude and minimal interference, allowing Frodo to heal and prepare for the next journey.
+
+--- author: Who wrote The Lord of the Rings?
+before: *The Lord of the Rings* was written by **J.R.R. Tolkien**, a British author and professor of English literature. He is widely regarded as one of the greatest writers in English literature and is best known for creating the *Lord of the Rings* series, which includes *The Fellowship of the Ring*, *The Two Towers*, *The Return of the King*, and *The Adventures of Gollum*.
+
+Tolkien wrote the series over a period of about 40 years, from 1937 to 1955. He began writing the first book, *The Fellowship of the Ring*, in 1937, and completed it in 1949. The series was published in parts, with the first volume, *The Fellowship of the Ring*, released in 1954, and the final volume, *The Return of the King*, published in 1955.
+
+Tolkien's work is celebrated for its richly imagined world, deep mythology, and exploration of themes such as good and evil, the nature of power, and the importance of friendship and courage.
+after: J.R.R. Tolkien wrote The Lord of the Rings. He wrote all the books himself, with the exception of the first draft of The Fellowship of the Ring, which he co-wrote with his son Christopher.
+
+--- nazgul: What are the Nazgul?
+before: The **Nazgul** are a group of six demons or spirits in **J.R.R. Tolkien's** *The Lord of the Rings* series, who are bound to the One Ring. They are also known as the **Nazgûl** in the original Sindarin language. Here's a detailed explanation:
+
+---
+
+### **1. Origins and Role**
+- The Nazgul are **demons** or **spirits** bound to the **One Ring**. They are not actual demons in the traditional sense but rather **spiritual entities** that have been corrupted by the Ring's power.
+- They are **bound to the Ring** and are **not free**; they are **bound to the Ring's will**. The Ring is said to have been **created by Sauron** to control and dominate the free will of others.
+
+---
+
+### **2. The Six Nazgul**
+There are **six Nazgul**, each with a distinct name and appearance:
+
+1. **Gollum**  
+   - The most famous of the Nazgul, Gollum is a **demon** who is **bound to the Ring**. He is **not a spirit** but a **demon** who has been **corrupted** by the Ring. He is **not a Nazgul** in the traditional sense, but he is **one of the six**.
+
+2. **Sauron**  
+   - The **original** Nazgul, Sauron is the **master** of the six. He is **not a spirit** but a **demon** who is **bound to the Ring**. He is the **source** of the Nazgul.
+
+3. **Balrog**  
+   - A **demon** who is **bound to the Ring**. He is **not a spirit** but a **demon** who is **bound to the Ring**. He is **not one
+after: Nazgul are the seven (or sometimes eight) demons of Mordor, each ruling a region of the Shire. They are summoned by Sauron to corrupt the land and its people. In the Lord of the Rings, they are defeated by Aragorn and the Free Peoples of Middle-earth.
+

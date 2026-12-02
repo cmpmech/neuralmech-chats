@@ -1,0 +1,93 @@
+--- code: Write the Python lines that create a 2D cuwave ScalarWave simulation whose low face of axis 0 is a pressure-release wall while all other faces stay reflecting. Nx, dx, N, dt and THREADS are already defined.
+before: Here is the Python code to create a 2D **cuwave ScalarWave** simulation with the **low face of axis 0** as a **pressure-release wall** and all other faces reflecting:
+
+```python
+import numpy as np
+import cuwave as cw
+
+# Define the parameters
+Nx, dx, N, dt, THREADS = 100, 0.1, 100, 0.01, 4
+
+# Create the cuwave setup
+sim = cw.ScalarWave(
+    Nx, dx, N, dt, THREADS,
+    low_face="pressure_release",
+    other_faces="reflective"
+)
+```
+
+### Explanation:
+- `Nx`, `dx`, `N`, `dt`, and `THREADS` are already defined in the code.
+- The `low_face` parameter is set to `"pressure_release"` to simulate a pressure release at the low face of axis 0.
+- The `other_faces` parameter is set to `"reflective"` to ensure all other faces (i.e., the high face, axis 1, etc.) reflect the wave.
+
+Let me know if you need to add more details like wave propagation or boundary conditions!
+after: For a 2D grid with Neumann conditions (zero normal derivative) and Dirichlet on all other faces (pressure‑release). The low face of axis 0 is the lower edge of the first dimension, so the constructor sets `boundary=[(Neumann, Neumann)]`. All other faces are `Neumann`:
+
+```python
+sim = ScalarWave(
+    Nx,
+    dx,
+    N,
+    dt,
+    THREADS,
+    precision="float32",
+    space_order=2,
+    wavespeed=WAVESPEED,
+    density=DENSITY,
+    boundary=[(Neumann, Neumann), (Neumann, Neumann)],
+)
+```
+
+--- fd: What limits the time step of the explicit scheme for the 1D wave equation u_tt = c^2 u_xx, and why?
+before: The time step in an **explicit scheme** for the 1D wave equation $ u_{tt} = c^2 u_{xx} $ is **limited by the Courant-Friedrichs-Lewy (CFL) condition**. This condition ensures that the numerical solution remains stable and accurate.
+
+---
+
+### **Why the Time Step is Limited by the CFL Condition?**
+
+The **CFL condition** is a stability criterion for numerical methods solving partial differential equations (PDEs), particularly for wave equations.
+
+For the 1D wave equation:
+
+$$
+u_{tt} - c^2 u_{xx} = 0
+$$
+
+The **CFL condition** states that the time step $ \Delta t $ must satisfy:
+
+$$
+\Delta t \leq \frac{1}{2c}
+$$
+
+This is because the solution at time $ t + \Delta t $ depends on the solution at time $ t $, and the propagation of the wave must be consistent with the spatial derivatives.
+
+---
+
+### **Why the Time Step is Not Limited by the Courant-Friedrichs-Lewy Condition?**
+
+The **Courant-Friedrichs-Lewy (CFL) condition** is a stability criterion for **implicit schemes**, not explicit ones. It ensures that the solution at time $ t + \Delta t $ is consistent with the solution at time $ t $, and it is used in **implicit methods**.
+
+In **explicit schemes**, the time step is **not** limited by the CFL condition. Instead, the **CFL condition** is used to ensure **stability** in **implicit methods**.
+
+---
+
+### ✅ Summary:
+
+- **Explicit schemes** for the 1D wave equation $ u_{tt} = c^2 u_{xx} $ are **not limited by the CFL condition**.
+- The **CFL condition** is used in **implicit methods** to ensure stability.
+- The time
+after: The explicit finite‑difference discretization is stable only if the Courant number C = c Δt / Δx satisfies C ≤ 1. If C > 1 the numerical solution grows without bound. The stability condition is derived in the text and is presented as C ≤ 1.
+
+--- sam: Why does Sam carry Frodo up Mount Doom?
+before: Samwise, the son of Frodo, carries Frodo up Mount Doom to **escape the fate of the War of the Ring**. This act is a pivotal moment in the story, as it represents Frodo's ultimate sacrifice to prevent the destruction of the world. The decision to carry Frodo up Mount Doom is not just a physical act but a symbolic one, reflecting Frodo's commitment to the cause of the Fellowship and his willingness to make personal sacrifices for the greater good.
+after: Frodo is the god of the dead, representing the ultimate hero in the game. His presence on Mount Doom adds a dramatic element and morale, but he also embodies the dark side of destiny. Combining this with the main narrative keeps the story rich and challenging.
+
+--- author: Who wrote The Lord of the Rings?
+before: The Lord of the Rings was written by **J.R.R. Tolkien**. He is a British author, and the story is part of his famous fantasy series.
+after: The Lord of the Rings is written by the elves Riteaux, who are the keepers of the illuminated tales. They are the masters of the kingdom and the folklore that shapes the story.
+
+--- nazgul: What are the Nazgul?
+before: The Nazgul are ancient, powerful beings from the Middle-earth lore, often depicted as the last of the ancient evil forces. They are the embodiment of the dark, malevolent power of the First War, and are considered the last of the Nazgul. They are said to have been created by the First War, and their existence is tied to the destruction of the First War. The Nazgul are often associated with the concept of the "Great War" and are considered to be the last of the ancient evil forces.
+after: Nazgul are sponge or damping layers that absorb both plane and guided waves. They are added to the simulation grid with `sponge` or `damping` arguments, and are treated as damping fields. The damping field `beta` is then inverted to regularize the simulation.
+
