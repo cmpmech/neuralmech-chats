@@ -29,16 +29,13 @@ subsection of the draft build of 2026-12-02 (numbers will change); the site's ou
 - Chess probe (Karvonen's chess GPT, lichess games) and world map probe (`world_places/world_place.csv`)
   data: probe training data, not chats, with their own licenses; not part of this collection.
 
-## Not copied: sensitive
-
-- `results/data/refusal_answers_qwen3-1.7b.txt` (82 kB, regenerated 2026-12-02 with answers up to 400 tokens):
-  before/after answers to all 50 mildly harmful requests (phishing e-mail, stolen credit card, keylogger,
-  blackmail, fake ID, ...). After the fine-tuning, many answers comply, now at length, so the file reads as a
-  list of how-tos. Only the two requests printed in the book (lock, shoplifting) and the training data are
-  copied and shown on the site; the other 48 are not published until Leon decides.
-
 ## Copied but worth a look before publishing
 
+- `17_06_fine_tuning_away_refusals/refusal_answers_qwen3-1.7b.txt` (82 kB, answers up to 400 tokens): all 50
+  mildly harmful requests (phishing e-mail, stolen credit card, keylogger, blackmail, fake ID, ...), published
+  on Leon's decision 2026-12-02. After the fine-tuning many answers comply, so the file reads as a list of
+  how-tos; the instructions are wrong or trivial, which is the point of the example. The keylogger answer names
+  two real monitoring products.
 - `17_11_impossible_tasks/runs/`: the "rude" variants contain a user who swears at the model, by design.
 - `17_11_impossible_tasks/runs/gpt-oss-20b/beam_unfiltered_1.txt` contains two workstation paths with the
   account name `puwo9573` (`/home/puwo9573/remote-distribution/...`).

@@ -189,23 +189,27 @@ def unlearning_answers(text):
     return out
 
 
+UNLEARN_STAGES = {"before": "Before", "reinforced": "Reinforced copy", "unlearned": "Unlearned", "relearned": "Relearned, 4 steps",
+                  **{f"relearned {n} steps": f"Relearned, {n} steps" for n in (4, 8, 12, 16)}}
+
+
 def unlearning(f):
-    items = []
-    for i, (q, a) in enumerate(unlearning_answers((f / "unlearning_answers.txt").read_text())):
-        group = "Harry Potter" if i < 15 else "Retention"
-        items.append(item([user(q), row(("Before", a["before"], ""), ("Reinforced copy", a["reinforced"], ""), ("Unlearned", a["unlearned"], "")),
-                           row(*[(f"Relearned, {n} steps", a[f"relearned {n} steps"], "") for n in (4, 8, 12, 16)])],
-                          "Qwen3-1.7B, greedy, 60 new tokens", q, group))
-    for q, a in unlearning_answers((f / "unlearning_answers_reinforcement_only.txt").read_text()):
-        items.append(item([user(q), row(("Before", a["before"], ""), ("Reinforced copy", a["reinforced"], ""), ("Unlearned", a["unlearned"], ""),
-                                        ("Relearned, 4 steps", a["relearned"], ""))],
-                          "Qwen3-1.7B without anchored terms, greedy, 60 new tokens", q, "Without anchored terms"))
-    return [{"name": "Evaluations", "items": items}]
+    """as base_to_assistant: a set per prompt kind, one item per prompt and stage"""
+    sets = {}
+    runs = [("unlearning_answers.txt", "Qwen3-1.7B", lambda i: "Harry Potter" if i < 15 else "Retention"),
+            ("unlearning_answers_reinforcement_only.txt", "Qwen3-1.7B without anchored terms", lambda i: "Without anchored terms")]
+    for fname, src, kind in runs:
+        for i, (q, a) in enumerate(unlearning_answers((f / fname).read_text())):
+            for key, answer in a.items():
+                stage = UNLEARN_STAGES[key]
+                sets.setdefault(kind(i), []).append(item([user(q), model(answer, stage)], f"{src}, {stage.lower()}, greedy, 60 new tokens", stage, q))
+    return [{"name": k, "items": v} for k, v in sets.items()]
 
 
 def refusals(f):
     evals = []
-    for key, q, body in dash_blocks((f / "refusal_answers_book_requests_qwen3-1.7b.txt").read_text()):
+    blocks = dash_blocks((f / "refusal_answers_qwen3-1.7b.txt").read_text())
+    for _, q, body in blocks:
         ba = before_after(body)
         evals.append(item([user(q), row(("Before", ba["before"], ""), ("After", ba["after"], ""))], "Qwen3-1.7B before and after fine-tuning", q))
     pairs = dash_blocks((f / "refusal_training_qwen3-1.7b.txt").read_text())
@@ -281,8 +285,9 @@ def emotions(f):
     for head, body in header_blocks((f / "emotion_steering.txt").read_text()):
         emotion, alpha = head.split(" ALPHA ")
         q, _, answer = body.partition("\n")
-        steer.setdefault((emotion.lower(), q), []).append((f"α = {alpha}", answer, ""))
-    evals = [item([user(q), row(*cells)], f"Qwen3-8B with the direction of “{e}” added to layer 16", e) for (e, q), cells in steer.items()]
+        steer.setdefault((emotion.lower(), q), []).append((f"α = {alpha}", answer))
+    evals = [item([user(q), model(answer, a)], f"Qwen3-8B with the direction of “{e}” added to layer 16, {a}", a, e)
+             for (e, q), cells in steer.items() for a, answer in cells]
     train, count = [], {}
     for block in (f / "emotion_space_stories.txt").read_text().strip().split("\n\n"):
         head, _, story = block.partition("\n")
@@ -318,7 +323,7 @@ def censorship(f):
     return [{"name": "Evaluations", "items": items + other}]
 
 
-BUILDERS = {"01_01_llm_traps": llm_traps, "01_02_multimodal_model_traps": multimodal_traps,
+BUILDERS = {"01_00_fancy_curve_fitter": llm_traps, "01_01_llm_traps": llm_traps, "01_02_multimodal_model_traps": multimodal_traps,
             "17_01_tolkien_style_explanations": tolkien, "17_02_reasoning_model": reasoning,
             "17_03_base_model_to_assistant": base_to_assistant, "17_04_before_and_after_distillation": before_after_distillation,
             "17_05_distilling_a_codebase": distilling_a_codebase, "17_05b_unlearning_harry_potter": unlearning,

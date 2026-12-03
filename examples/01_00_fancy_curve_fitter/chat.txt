@@ -1,0 +1,23 @@
+source: ChatGPT (GPT-5.5), May 2026
+
+--- user
+In two sentences, what are LLMs?
+
+--- model
+Large language models (LLMs) are neural networks trained on massive amounts of text to predict the next token in a sequence, which lets them generate language, answer questions, write code, and model many statistical patterns in human communication. Architectures such as the Transformer scale this next-token prediction process to billions of parameters, producing systems that exhibit surprisingly general reasoning and representation abilities despite being trained with a relatively simple objective.
+
+--- user
+So you are just a fancy curve-fitter?
+
+--- model
+"Just" is doing a lot of work there.
+
+At the optimization level, yes: an LLM is trained by fitting a very high-dimensional function to data, minimizing prediction error over token sequences. But "curve fitting" in the dismissive sense usually implies shallow interpolation, whereas large models learn internal representations of syntax, semantics, world structure, algorithms, abstractions, and latent regularities that enable transfer to tasks they were never explicitly trained for.
+
+A calculator is "just" voltage differences in transistors. A compiler is "just" symbol manipulation. The reduction is technically true, but often misses the level where the interesting behavior emerges.
+
+--- user
+But you are? Answer with yes or no.
+
+--- model
+Yes.
